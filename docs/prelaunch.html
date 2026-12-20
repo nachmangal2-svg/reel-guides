@@ -1,0 +1,36 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>בדיקה לפני שמפרסמים</title><style>
+@page{size:A4;margin:16mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;direction:rtl;color:#161616;line-height:1.7;font-size:15px;max-width:720px;margin:0 auto;padding:20px}
+header{border-right:8px solid #ff6a1a;padding-right:16px;margin-bottom:26px}
+h1{font-size:30px;margin:0;line-height:1.3}
+header p{margin:4px 0 0;color:#666}
+h2{font-size:19px;margin:22px 0 8px}
+p{margin:8px 0}
+.item{display:flex;gap:10px;margin:8px 0}
+.item b{color:#ff6a1a;min-width:24px}
+pre{text-align:start;background:#f4f4f2;border-radius:10px;padding:14px 16px;white-space:pre-wrap;font-family:inherit;font-size:12.5px;break-inside:avoid}
+footer{margin-top:30px;color:#888;font-size:13px;border-top:1px solid #ddd;padding-top:10px}
+a{color:#c24e0c}
+</style><header><h1>בדיקה לפני שמפרסמים</h1><p>סקיל ל-Claude Code לאתרים שנבנו עם AI</p></header><p>בניתם אתר עם AI? לפני שמפרסמים, תנו לו לעבור בדיקה. הסקיל סורק את הקבצים ומחזיר דוח בעברית פשוטה.</p>
+<h2>מה הוא בודק</h2>
+<div class="item"><b>•</b><span>מפתחות וסיסמאות שכתובים בקוד</span></div>
+<div class="item"><b>•</b><span>קובץ .env שעלול לעלות ל-GitHub, וסודות שנשלחים לדפדפן</span></div>
+<div class="item"><b>•</b><span>טבלאות Supabase בלי RLS והרשאות Firebase פתוחות</span></div>
+<div class="item"><b>•</b><span>התאמה לטלפון, עברית מימין לשמאל, תיאורים לתמונות</span></div>
+<h2>התקנה (פעם אחת)</h2>
+<div class="item"><b>1.</b><span>מתקינים Claude Code, git ו-Python.</span></div>
+<div class="item"><b>2.</b><span>מדביקים בטרמינל:</span></div>
+<pre dir="auto">git clone https://github.com/nachmangal2-svg/prelaunch-check &quot;$HOME/.claude/skills/prelaunch-check&quot;</pre>
+<div class="item"><b>3.</b><span>פותחים Claude Code בתיקיית הפרויקט וכותבים:</span></div>
+<pre dir="auto">תעשה בדיקה לפני שמפרסמים</pre>
+<h2>בלי Claude</h2>
+<pre dir="auto">python &quot;$HOME/.claude/skills/prelaunch-check/scan.py&quot; .</pre>
+<h2>דוגמה מדוח על אתר בדיקה</h2>
+<pre dir="auto">[דחוף] מפתח service_role של Supabase בקוד
+איפה: src/db.ts:1
+למה זה מסוכן: המפתח הזה עוקף את כל ההרשאות: קריאה ומחיקה של כל מסד הנתונים.
+מה עושים: להוציא מהקוד, להשתמש רק בשרת, ולהחליף אותו ב-Supabase.</pre>
+<h2>חשוב לדעת</h2>
+<p>הסקיל מוצא טעויות נפוצות, לא את הכל. דוח נקי לא אומר שהאתר בטוח.</p>
+<p>הקוד: <a href="https://github.com/nachmangal2-svg/prelaunch-check">github.com/nachmangal2-svg/prelaunch-check</a></p><footer>דניאל גל · <a href="https://www.instagram.com/daniel_.gal/"><bdi dir="ltr">@daniel_.gal</bdi></a></footer></html>
